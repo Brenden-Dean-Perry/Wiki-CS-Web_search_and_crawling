@@ -43,12 +43,20 @@ P3 is about walking in the mountains of Utah, which is just what a hiker wants. 
 It works like a map on which cities with similar character are neighbors. A real map has two dimensions, while embeddings have hundreds or thousands, and the individual dimensions usually have no meaning a person could name.
 
 ```mermaid
-flowchart LR
-    q["Query:<br/>utah hiking"] --> m1["Embedding<br/>model"] --> v["Query vector"]
-    v --> near["Find the nearest<br/>page vectors"]
-    db[("Page vectors,<br/>computed earlier")] --> near
-    near --> r["P1 and P3 are close<br/>P2 is farther away"]
+flowchart TD
+    subgraph ahead["Done ahead of time"]
+        direction LR
+        pages["Pages<br/>P1, P2, P3"] --> m1["Embedding<br/>model"] --> db[("Page<br/>vectors")]
+    end
+    subgraph live["Done for each query"]
+        direction LR
+        q["Query:<br/>utah hiking"] --> m2["Same<br/>model"] --> near["Find the nearest<br/>page vectors"]
+    end
+    ahead -- "search reads the vectors" --> live
+    live --> r["P1 and P3 are close, P2 is farther away"]
 ```
+
+Pages and queries must go through the same model. Vectors from different models are like coordinates from different maps, so they cannot be compared.
 
 Comparing a query with billions of vectors one by one is too slow, so engines use **approximate nearest neighbor (ANN)** search. It checks only promising regions of the map, accepting that it will occasionally miss a good match in return for speed.
 

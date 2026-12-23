@@ -36,7 +36,7 @@ flowchart TB
         direction LR
         q["Question"] --> retrieve["Retrieve<br/>find candidates"] --> rank["Rank<br/>best first"] --> out["Results, or an<br/>AI answer with sources"]
     end
-    before -- "the index is ready to use" --> query
+    before -- "retrieval reads the index" --> query
 ```
 
 The top half is slow, continuous, and expensive. The bottom half has to finish in a fraction of a second. Most design decisions in search come from that split.

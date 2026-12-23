@@ -18,10 +18,13 @@ sequenceDiagram
     M->>M: Decide whether search is needed
     M->>S: Send one or more short queries
     S-->>M: Titles, URLs, and snippets
-    M->>F: Open the promising pages
-    F-->>M: Cleaned page text
+    opt Snippets are not enough
+        M->>F: Open the promising pages
+        F-->>M: Cleaned page text
+    end
     opt Something is still missing
         M->>S: Search again with better queries
+        S-->>M: New results
     end
     M-->>U: Answer with links to sources
 ```

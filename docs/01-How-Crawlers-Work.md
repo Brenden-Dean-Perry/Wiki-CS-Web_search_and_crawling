@@ -9,7 +9,7 @@ A crawler repeats one simple loop. The difficulty comes from running it across b
 ```mermaid
 flowchart TD
     seeds["Seed URLs"] --> frontier[("URL frontier<br/>the to-do list")]
-    frontier --> pick["Pick the next URL"]
+    frontier --> pick["Pick the next URL<br/>from a site that is<br/>ready for a visit"]
     pick --> robots{"Allowed by<br/>robots.txt?"}
     robots -- no --> skip["Skip it"]
     robots -- yes --> fetch["Download the page"]
@@ -101,7 +101,7 @@ Many sites send a nearly empty HTML page and then build the content with JavaScr
 The fix is **rendering**: loading the page in a **headless browser**, which is a real browser running without a visible window. It works, but it costs far more processor time and memory than a plain download. Google handles this in stages: it [reads the raw HTML first, then queues the page for rendering](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics) when resources allow.
 
 ```mermaid
-flowchart LR
+flowchart TD
     html["Download HTML"] --> first["Read links and text<br/>(cheap)"]
     first --> queue[("Render queue")] --> render["Run JavaScript in a<br/>headless browser (costly)"] --> second["Read links and text again"]
 ```

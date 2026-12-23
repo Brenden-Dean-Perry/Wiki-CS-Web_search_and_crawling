@@ -88,7 +88,9 @@ flowchart TD
     a{"Do you need Google's<br/>exact rankings?"} -- yes --> serp["SERP API<br/>review the legal risk"]
     a -- no --> b{"Only a known set<br/>of sites?"}
     b -- yes --> own["Your own focused<br/>crawler and index"]
-    b -- no --> c{"Just want an AI answer<br/>with sources?"}
+    b -- no --> o{"Studying past web data,<br/>or must you self-host?"}
+    o -- yes --> open["Open data or<br/>self-hosting"]
+    o -- no --> c{"Just want an AI answer<br/>with sources?"}
     c -- yes --> built["Built-in AI search"]
     c -- no --> d{"Is search itself<br/>your product?"}
     d -- no --> api["Independent search API"]
